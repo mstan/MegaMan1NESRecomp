@@ -4,6 +4,7 @@
 #define WS_SCROLL_PERIOD 512
 #define WS_PLUGIN "mm1.widescreen"
 #include "mm1_weapon_gfx.h"
+#include "mm1_reflect.h"
 static int game_render_views(uint32_t *out,int width,int height,const uint32_t *native);
 static void game_views_build(void);
 static void game_views_latch(void);

@@ -1,0 +1,14 @@
+# Mega Man's own choice on the engine Widescreen mod (nesrecomp.widescreen).
+
+[[option]]
+feature = "widescreen"
+id = "enemy_activation"
+label = "Enemy activation"
+type = "choice"
+default = "viewport"
+[[option.choice]]
+value = "viewport"
+label = "Throughout the visible stage"
+[[option.choice]]
+value = "classic"
+label = "Original activation and culling"

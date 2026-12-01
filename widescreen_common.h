@@ -224,14 +224,17 @@ void mm1_video_character_changed(void) {
     cyc_render_set_compositor(enabled||character?render:NULL,NULL);
     nes_mod_set_function_hook_enabled("mm1.proto.pose-done",character);
 }
-static void reset_mod(void) {enable(0);}
-static void activate(void) {
+/* The engine's Widescreen mod (cyc_widescreen.h) owns the package, its Aspect
+ * option and the presented width; this is Mega Man's projection hook. */
+static void engine_widescreen(void *ctx,bool on,const char *a) {
+    (void)ctx;
+    if(!on){enable(0);return;}
     if(mm1_net_locked())return;
-    char a[32]="fit",e[32]="viewport";
-    nes_mod_option_value(WS_PACKAGE,"widescreen","aspect",a,sizeof a);
-    nes_mod_option_value(WS_PACKAGE,"widescreen","enemy_activation",e,sizeof e);
-    nes_video_geometry_parse(a,&aspect);extended=!strcmp(e,"viewport");enable(1);
+    char e[32]="viewport";
+    nes_mod_option_value(WS_PACKAGE,CYC_WIDESCREEN_FEATURE,"enemy_activation",e,sizeof e);
+    nes_video_geometry_parse(a?a:"fit",&aspect);extended=!strcmp(e,"viewport");enable(1);
 }
+static const CycWidescreen engine_widescreen_hook={engine_widescreen,NULL};
 static bool option(void *ctx,const char *name,const char *value) {
     (void)ctx;if(mm1_net_locked())return false;
     if(!strcmp(name,"--widescreen")) {
@@ -351,8 +354,7 @@ const CycHostExtras *mm1_widescreen_extras(void) {
     static const CycHostExtras x={.power_on=power_on,.frame_end=frame_end,.options=options,.option_count=3,.option=option,.tcp_setup=tcp_setup};return &x;
 }
 NES_MOD_CONSTRUCTOR(register_widescreen) {
-    nes_mod_register_reset_callback(reset_mod);
-    nes_mod_register_activation_plugin(WS_PLUGIN,activate);
+    cyc_widescreen_register(&engine_widescreen_hook);
     for(size_t i=0;i<sizeof(hook_ids)/sizeof(hook_ids[0]);i++)nes_mod_register_function_entry_plugin(hook_ids[i],hook_addrs[i],hook);
 #ifdef MM1_PROFILE_USA
     nes_mod_register_function_entry_plugin("mm1.coop.spawn-candidate",MM_SPAWN_OBJECT,hook);

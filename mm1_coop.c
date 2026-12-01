@@ -1050,7 +1050,6 @@ static void set_enabled(int on) {
     nes_mod_set_function_hook_enabled("mm1.coop.contact",enabled);
     nes_mod_set_function_hook_enabled("mm1.coop.magnet-ride",enabled);
     nes_mod_set_function_hook_enabled("mm1.coop.private-oam-full",mm1_coop_independent());
-    nes_mod_set_local_only("Mega Man 1 co-op development",enabled);
     mm1_coop_menu_refresh();
     C.initialized=0;C.current=C.anchor=0;C.view_ready=C.view_drawing=C.view_visible=0;memset(&C.world,0,sizeof C.world);
     mm1_world_views_reset();mm1_controls_refresh();mm1_video_character_changed();mm1_coop_view_policy();

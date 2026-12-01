@@ -7,7 +7,7 @@ import argparse,json,os,pathlib,shutil,struct,subprocess,zlib
 
 REPO=pathlib.Path(__file__).resolve().parents[2]
 TARGET='MegaManRecomp.exe'
-PACKAGE='mega-man.enhancement.widescreen'
+PACKAGE='nesrecomp.widescreen'
 
 def main():
  p=argparse.ArgumentParser(description=__doc__)
@@ -16,7 +16,7 @@ def main():
  p.add_argument('--out',type=pathlib.Path,default=REPO/'wide-evidence/regression')
  a=p.parse_args();a.rom=a.rom.resolve();a.exe=a.exe.resolve();a.out.mkdir(parents=True,exist_ok=True)
  usa=zlib.crc32(a.rom.read_bytes()[16:])==0x6EE4BB0A
- package='mega-man-usa.enhancement.widescreen' if usa else PACKAGE
+ package=PACKAGE
  route=pathlib.Path(__file__).with_name('route.txt');options={}
  if hasattr(subprocess,'STARTUPINFO'):
   info=subprocess.STARTUPINFO();info.dwFlags|=subprocess.STARTF_USESHOWWINDOW;info.wShowWindow=0
